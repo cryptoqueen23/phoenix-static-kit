@@ -1,0 +1,55 @@
+{
+  "name": "phoenix-static-kit",
+  "version": "0.1.0",
+  "description": "A beginner-friendly, dependency-free vanilla JavaScript SDK for static websites: mobile menu, dark mode, SEO/Open Graph helpers, copyright year, accessible form validation, and a11y helpers.",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./mobile-menu": "./src/mobile-menu.js",
+    "./dark-mode": "./src/dark-mode.js",
+    "./seo": "./src/seo.js",
+    "./open-graph": "./src/open-graph.js",
+    "./copyright-year": "./src/copyright-year.js",
+    "./form-validation": "./src/form-validation.js",
+    "./accessibility": "./src/accessibility.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "prepublishOnly": "npm run build",
+    "demo": "node scripts/serve-demo.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  },
+  "keywords": [
+    "vanilla-js",
+    "static-site",
+    "sdk",
+    "accessibility",
+    "dark-mode",
+    "mobile-menu",
+    "seo",
+    "form-validation",
+    "es-modules"
+  ],
+  "author": "Marimer Cruz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cryptoqueen23/phoenix-static-kit.git"
+  },
+  "homepage": "https://github.com/cryptoqueen23/phoenix-static-kit#readme",
+  "bugs": {
+    "url": "https://github.com/cryptoqueen23/phoenix-static-kit/issues"
+  }
+}

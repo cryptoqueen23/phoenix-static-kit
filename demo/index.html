@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phoenix Static Kit — Demo</title>
+  <meta name="description" content="Live demo of Phoenix Static Kit, a beginner-friendly vanilla JavaScript SDK for static websites." />
+  <link rel="canonical" href="https://example.com/demo/" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="site-logo">Phoenix Static Kit</a>
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-button"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Toggle dark mode"
+        >
+          <span aria-hidden="true">🌓</span>
+        </button>
+        <button
+          type="button"
+          class="icon-button menu-toggle"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="site-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+    <nav id="site-menu" data-menu class="site-nav container" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#form-demo">Form Validation</a>
+      <a href="#modal-demo">Modal</a>
+      <a href="#seo-demo">SEO &amp; Open Graph</a>
+      <a href="https://github.com/cryptoqueen23/phoenix-static-kit">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="container">
+      <h1>A vanilla JS SDK for static websites</h1>
+      <p>
+        No framework, no backend, no database. Import only the modules you need —
+        mobile menu, dark mode, SEO helpers, form validation, and accessibility
+        helpers — as plain ES modules.
+      </p>
+      <p>
+        <a class="button" href="https://github.com/cryptoqueen23/phoenix-static-kit#readme">Read the docs</a>
+      </p>
+    </section>
+
+    <section class="container" id="features" aria-labelledby="features-heading">
+      <h2 id="features-heading">What's included</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Mobile Menu</h3>
+          <p>Accessible toggle nav with focus management and Escape-to-close.</p>
+        </article>
+        <article class="card">
+          <h3>Dark Mode</h3>
+          <p>Persists preference, respects system theme, no flash on load.</p>
+        </article>
+        <article class="card">
+          <h3>SEO Helper</h3>
+          <p>Set title, description, canonical, and robots tags at runtime.</p>
+        </article>
+        <article class="card">
+          <h3>Open Graph</h3>
+          <p>Social preview metadata for og:* and twitter:* tags.</p>
+        </article>
+        <article class="card">
+          <h3>Copyright Year</h3>
+          <p>Footer year that updates itself automatically, forever.</p>
+        </article>
+        <article class="card">
+          <h3>Form Validation</h3>
+          <p>Data-attribute rules with proper aria-invalid/aria-describedby wiring.</p>
+        </article>
+        <article class="card">
+          <h3>Accessibility Helpers</h3>
+          <p>Skip link, live-region announcer, focus trap, and accessible modal.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="form-demo" aria-labelledby="form-demo-heading">
+      <h2 id="form-demo-heading">Form validation demo</h2>
+      <p>Try submitting with an empty name, a bad email, or mismatched passwords.</p>
+      <form class="demo-form" id="signup-form" novalidate>
+        <div class="form-field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" data-validate="required" autocomplete="name" />
+          <span id="name-error" class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" data-validate="required|email" autocomplete="email" />
+          <span id="email-error" class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" data-validate="required|minlength:8" autocomplete="new-password" />
+          <span id="password-error" class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="form-field">
+          <label for="confirm-password">Confirm password</label>
+          <input id="confirm-password" name="confirm-password" type="password" data-validate="required|match:#password" autocomplete="new-password" />
+          <span id="confirm-password-error" class="field-error" aria-live="polite"></span>
+        </div>
+        <p class="form-success" id="form-success" role="status"></p>
+        <button type="submit" class="button">Create account</button>
+      </form>
+    </section>
+
+    <section class="container" id="modal-demo" aria-labelledby="modal-demo-heading">
+      <h2 id="modal-demo-heading">Accessible modal demo</h2>
+      <p>Focus is trapped inside while open and returns to this button on close.</p>
+      <button type="button" class="button button--secondary" data-modal-open="welcome-modal">
+        Open modal
+      </button>
+    </section>
+
+    <section class="container" id="seo-demo" aria-labelledby="seo-demo-heading">
+      <h2 id="seo-demo-heading">SEO &amp; Open Graph demo</h2>
+      <p>
+        On load, this page calls <code>setSEO()</code> and <code>setOpenGraph()</code> to
+        update the tags below at runtime. View source vs. inspecting
+        <code>document.head</code> live to see the difference.
+      </p>
+      <pre id="seo-output" aria-label="Current SEO and Open Graph tag values"></pre>
+    </section>
+  </main>
+
+  <div
+    class="modal-backdrop"
+    id="welcome-modal"
+    data-modal
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcome-modal-title"
+    hidden
+  >
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="welcome-modal-title">Welcome!</h2>
+        <button type="button" class="icon-button" data-modal-close aria-label="Close dialog">
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <p>This dialog traps Tab focus, closes on Escape or backdrop click, and restores focus on close.</p>
+      <button type="button" class="button" data-modal-close>Got it</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span data-copyright-year></span> Phoenix Static Kit. MIT Licensed.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
